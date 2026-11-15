@@ -178,7 +178,7 @@ section.title-slide h2 { color: #aed6f1; border-left: 5px solid rgba(255,255,255
 </tbody>
 </table>
 <blockquote>
-<p><strong>本日身につけたい思考転換</strong><br />
+<p><strong>本日身につけたい発想の転換</strong><br />
 「動けばいい」から「<strong>変えやすく・読みやすく・テストしやすい</strong>」へ</p>
 </blockquote>
 <footer>© 2026 テクニカルスキル勉強会</footer>
@@ -212,7 +212,7 @@ section.title-slide h2 { color: #aed6f1; border-left: 5px solid rgba(255,255,255
 ;" data-marpit-pagination-total="20">
 <header>保守性重視の開発実践 勉強会</header>
 <h2 id="%E3%81%AA%E3%81%9C%E4%BF%9D%E5%AE%88%E6%80%A7%E3%83%BB%E6%8B%A1%E5%BC%B5%E6%80%A7%E3%81%8C%E9%87%8D%E8%A6%81%E3%81%8B">なぜ保守性・拡張性が重要か？</h2>
-<p>ソフトウェアのコストの <strong>70〜80%</strong> はリリース後のメンテナンスコスト</p>
+<p>ソフトウェアのコストの大半（一般に <strong>70〜80%</strong> といわれる）はリリース後のメンテナンスコスト</p>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code>読みにくいコード
   → 修正に時間がかかる
     → バグを埋め込む
@@ -280,7 +280,7 @@ section.title-slide h2 { color: #aed6f1; border-left: 5px solid rgba(255,255,255
 <p><strong>リファクタリングのタイミング</strong></p>
 <ol>
 <li>新機能追加の <strong>前</strong>（理解しやすくしてから追加する）</li>
-<li>バグ修正の <strong>後</strong>（根本原因を潰してから整理する）</li>
+<li>バグ修正の <strong>後</strong>（根本原因を取り除いてから整理する）</li>
 <li>コードレビューで指摘を受けたとき</li>
 </ol>
 <footer>© 2026 テクニカルスキル勉強会</footer>
@@ -317,9 +317,9 @@ section.title-slide h2 { color: #aed6f1; border-left: 5px solid rgba(255,255,255
 <h2 id="dry%E5%8E%9F%E5%89%87">DRY原則</h2>
 <blockquote>
 <p><strong>&quot;Don't Repeat Yourself&quot;</strong><br />
-すべての知識はシステム内で <strong>単一・明確・権威ある表現</strong> を持つべき</p>
+すべての知識は、システム内の <strong>信頼できる唯一の場所に1回だけ</strong> 書かれているべき</p>
 </blockquote>
-<p><strong>DRY違反の例 — 同じ顧客取得ロジックが3箇所に散在</strong></p>
+<p><strong>DRY違反の例 — 同じ顧客取得ロジックが複数箇所に散在</strong></p>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">process_order</span>(<span class="hljs-params">cid</span>):
     <span class="hljs-keyword">if</span> cid == <span class="hljs-number">1</span>:
         name = <span class="hljs-string">&quot;田中太郎&quot;</span>  <span class="hljs-comment"># ← 重複</span>
@@ -420,13 +420,13 @@ section.title-slide h2 { color: #aed6f1; border-left: 5px solid rgba(255,255,255
 <tbody>
 <tr>
 <td><strong>S</strong></td>
-<td>単一責任の原則</td>
+<td>単一責任の原則（SRP）</td>
 <td>Single Responsibility Principle</td>
 <td>「1つのことだけやる」</td>
 </tr>
 <tr>
 <td><strong>O</strong></td>
-<td>開放閉鎖の原則</td>
+<td>開放閉鎖の原則（OCP）</td>
 <td>Open/Closed Principle</td>
 <td>「既存コードを変えずに機能追加できる」</td>
 </tr>
@@ -452,7 +452,7 @@ section.title-slide h2 { color: #aed6f1; border-left: 5px solid rgba(255,255,255
 </table>
 <p><strong>本日の演習で特に意識してほしい原則</strong></p>
 <p>→ <strong>S（単一責任）</strong> と <strong>O（開放閉鎖）</strong><br />
-SOLID全体は「設計を見るための地図」として扱い、演習では変更しやすさに直結する <strong>S/O</strong> に絞って練習します。</p>
+SOLID全体は設計を見るための「地図」として紹介し、演習では変更しやすさに直結する <strong>S/O</strong> に絞ります。</p>
 <footer>© 2026 テクニカルスキル勉強会</footer>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="9" data-paginate="true" data-header="保守性重視の開発実践 勉強会" data-footer="© 2026 テクニカルスキル勉強会" data-theme="default" data-style="section {
@@ -496,7 +496,7 @@ section.title-slide h2 { color: #aed6f1; border-left: 5px solid rgba(255,255,255
     <span class="hljs-keyword">for</span> item <span class="hljs-keyword">in</span> items:
         <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;在庫を減らします&quot;</span>)  <span class="hljs-comment"># ⑤ 在庫更新</span>
 </code></pre>
-<p><strong>変更理由が5つある = 変更のたびに全体への影響を確認しなければならない</strong></p>
+<p><strong>割引の修正だけのつもりが、送料・メール・在庫のコードも同じ関数内にあるため、毎回それらを壊していないか確認する羽目になる</strong></p>
 <footer>© 2026 テクニカルスキル勉強会</footer>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="10" data-paginate="true" data-header="保守性重視の開発実践 勉強会" data-footer="© 2026 テクニカルスキル勉強会" data-theme="default" data-style="section {
@@ -598,6 +598,7 @@ section.title-slide h2 { color: #aed6f1; border-left: 5px solid rgba(255,255,255
 ;" data-marpit-pagination-total="20">
 <header>保守性重視の開発実践 勉強会</header>
 <h2 id="%E3%82%B3%E3%83%BC%E3%83%89%E8%87%ADcode-smell%E3%81%AE%E5%85%B8%E5%9E%8B%E4%BE%8B">コード臭（Code Smell）の典型例</h2>
+<p><strong>コード臭</strong>とは、今すぐバグにはならないが、設計や保守性に問題がある可能性を示すコード上の「兆候」のことです。</p>
 <table>
 <thead>
 <tr>
@@ -633,7 +634,7 @@ section.title-slide h2 { color: #aed6f1; border-left: 5px solid rgba(255,255,255
 <td>削除する（git履歴に残る）</td>
 </tr>
 <tr>
-<td><strong>条件文の爆発</strong></td>
+<td><strong>条件分岐の乱立</strong></td>
 <td><code>if/elif</code>が10個以上連なる</td>
 <td>辞書・ポリモーフィズムで置換</td>
 </tr>
@@ -709,8 +710,7 @@ section.title-slide h2 { color: #aed6f1; border-left: 5px solid rgba(255,255,255
 ;" data-marpit-pagination-total="20">
 <header>保守性重視の開発実践 勉強会</header>
 <blockquote>
-<p><strong>「テストなきリファクタリングはリスクでしかない」</strong><br />
-— Martin Fowler, <em>Refactoring</em> より</p>
+<p><strong>テストのないリファクタリングは、壊れたことに気づけないため非常に危険</strong></p>
 </blockquote>
 <footer>© 2026 テクニカルスキル勉強会</footer>
 </section>
@@ -833,7 +833,7 @@ section.title-slide h2 { color: #aed6f1; border-left: 5px solid rgba(255,255,255
 <h2 id="%E3%82%B0%E3%83%AB%E3%83%BC%E3%83%97%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC">グループレビュー</h2>
 <p><strong>進め方</strong></p>
 <ul>
-<li>お互いに「一番の気づき」を <strong>1点だけmiroで共有</strong>する</li>
+<li>お互いに「一番の気づき」を <strong>1点だけMiroで共有</strong>する</li>
 </ul>
 <p><strong>良い気づき共有の例</strong></p>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code><img class="emoji" draggable="false" alt="✅" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.3/assets/svg/2705.svg" data-marp-twemoji=""/> 良い点: get_customer() として抽出したことで DRY 原則が守られています。
@@ -899,7 +899,7 @@ section.title-slide h2 { color: #aed6f1; border-left: 5px solid rgba(255,255,255
 </tr>
 <tr>
 <td>割引率を辞書に</td>
-<td>条件分岐の爆発を解消</td>
+<td>条件分岐の乱立を解消</td>
 </tr>
 <tr>
 <td>メール送信を <code>send_email()</code> に集約</td>
@@ -948,7 +948,7 @@ section.title-slide h2 { color: #aed6f1; border-left: 5px solid rgba(255,255,255
 また、送料無料ラインを5,000円から8,000円に引き上げてほしい。」</p>
 </blockquote>
 <p><strong>変更影響の考え方</strong></p>
-<p><code>04_変更影響チェックリスト.md</code> を開き、<strong>Step 1・2のみ</strong>を記入しながら進めます（Step 3〜5は各自でトライしてみください）。</p>
+<p><code>04_変更影響チェックリスト.md</code> を開き、<strong>Step 1・2のみ</strong>を記入しながら進めます（Step 3〜5は各自でトライしてみてください）。</p>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code>1. 変更する対象を特定する → どの関数・クラス・定数が直接変わるか？
 2. 呼び出し元（上流）を調べる → その関数を呼んでいるのはどこか？
 3. 呼び出し先（下流）を調べる → その関数が依存しているものは何か？
